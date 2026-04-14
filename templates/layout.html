@@ -6,8 +6,11 @@
     
     <link rel="stylesheet" href="/static/css/main.css">
     <link rel="stylesheet" href="/static/bootstrap-5.3.6/css/bootstrap.min.css">
-    <title>Página Incicial</title>
+        <title>{{tortuguita or "pagina inicial"}}</title>
+        {% block    header %} {% endblock %}
+        {% block style %} {% endblock %}
 </head>
+
 <body>
     {% include 'navbar.html' %}
     <main class="container-fluid">
@@ -17,5 +20,6 @@
     </main>
 
     <script type="text/javascript" src="/static/bootstrap-5.3.6/js/bootstrap.bundle.min.js"></script>
+    {% block js %} {% endblock %}
 </body>
 </html>
