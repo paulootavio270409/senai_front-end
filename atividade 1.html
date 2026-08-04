@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INTENSIVO1</title>
+    <style>
+        /* Configurações Globais e Variáveis */
+:root {
+    --primary-color: #2563eb;
+    --primary-dark: #1d4ed8;
+    --text-color: #1f2937;
+    --bg-color: #f3f4f6;
+    --card-bg: #ffffff;
+    --border-color: #e5e7eb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Cabeçalho e Navegação */
+header {
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+header h1 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+nav a:hover {
+    color: var(--primary-color);
+}
+
+/* Layout Principal */
+main {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+}
+
+@media (max-width: 768px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+    header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+}
+
+/* Artigo e Seções */
+article {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+article header h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+article header p {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin-bottom: 1.5rem;
+}
+
+section {
+    margin-bottom: 1.5rem;
+}
+
+section h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--primary-dark);
+}
+
+/* Imagens e Figuras */
+figure {
+    margin: 1.5rem 0;
+    text-align: center;
+}
+
+figure img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
+
+figcaption {
+    font-size: 0.85rem;
+    color: #4b5563;
+    margin-top: 0.5rem;
+    font-style: italic;
+}
+
+/* Barra Lateral (Aside) */
+aside {
+    background-color: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    height: fit-content;
+}
+
+aside h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+    color: var(--primary-dark);
+}
+
+/* Rodapé */
+footer {
+    background-color: var(--card-bg);
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+    </style>
+</head>
+<body>
+    <header>
+        <h1> MEU BLOG </h1>
+        <nav aria-label="menu">
+            <ul>
+               <li><a href="https://www.youtube.com/watch?v=gM3PYk_5TNM">Início</a></li>
+                <li><a href="https://www.youtube.com/watch?v=_MweCnCTr6A&list=RDMM_MweCnCTr6A&start_radio=1">Meus Projetos</a></li>
+                <li><a href="https://www.youtube.com/watch?v=6R865L0IPI8">GANÇOS DO ESPAÇO</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="inicio">
+        <article>
+            <header>
+                <h2>primeira parte do INTENSIVO</h2>
+                <p>INTENSIVO DE HTML <time datetime="04-08-2026">4 de Agosto de 2026</time></p>
+            </header>
+            <section>
+                <h3>Introdução</h3>
+                <p> O Motta Barretos tem como sensei o Mestre Gabriel Motta, graduado em Jiu-Jitsu, Muay Thai, Krav Maga, Judo e Karate</p>
+            </section>
+            <section>
+                <h3>Desenvolvimento</h3>
+                <p> O Motta Figther center tem o objetivo de ensinar pessoas de todas as idades a buscarem a auto defesa e o esporte Marcial</p>
+                
+                <figure>
+                    <img src="MOTTA.jpg">
+                    <figcaption> Rua 32, nº 355 - Bairro Fortaleza, Barretos - SP, CEP 14783-215.</figcaption>
+                    <section>
+                <h3>Conclusão</h3>
+                <p>Adotar boas práticas de artes marciais podem ser boas para o corpo e a mente.</p>
+            </section>
+        </article>
+
+        <aside>
+            <h3>Sobre o Autor</h3>
+            <p>um aluno do Motta e do Senai apaixonado por artes marciais</p>
+        </aside>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Todos os direitos reservados para ninguém</p>
+    </footer>
+                </figure>
+            </section>
+        </article>
+    </main>
+</body>
+</html>
