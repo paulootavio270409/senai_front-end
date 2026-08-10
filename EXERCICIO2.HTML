@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulários</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .formulario {
+            background-color: white;
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        h2 {
+            color: #444;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Formulário de login usando Flexbox */
+        .login {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        /* Formulário de pesquisa */
+        .pesquisa button {
+            background-color: #28a745;
+        }
+
+        .pesquisa button:hover {
+            background-color: #218838;
+        }
+
+        fieldset {
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        legend {
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .formulario {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Exercícios de Formulários</h1>
+
+    <div class="formulario">
+        <h2>Formulário de Cadastro</h2>
+        <form>
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" required>
+
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="senha">Senha:</label>
+            <input 
+                type="password" 
+                id="senha" 
+                name="senha" 
+                required 
+                pattern=".{6,}" 
+                title="A senha deve ter pelo menos 6 caracteres"
+            >
+
+            <button type="submit">Cadastrar</button>
+        </form>
+    </div>
+
+    <div class="formulario">
+        <h2>Login</h2>
+        <form class="login">
+            <label for="loginEmail">E-mail:</label>
+            <input type="email" id="loginEmail" name="loginEmail" required>
+
+            <label for="loginSenha">Senha:</label>
+            <input type="password" id="loginSenha" name="loginSenha" required>
+
+            <button type="submit">Entrar</button>
+        </form>
+    </div>
+
+    <div class="formulario">
+        <h2>Informações Pessoais</h2>
+        <form>
+            <fieldset>
+                <legend>Dados Pessoais</legend>
+
+                <label for="nomeCompleto">Nome:</label>
+                <input type="text" id="nomeCompleto" name="nomeCompleto" required>
+
+                <label for="idade">Idade:</label>
+                <input type="number" id="idade" name="idade" required>
+
+                <label for="emailPessoa">E-mail:</label>
+                <input type="email" id="emailPessoa" name="emailPessoa" required>
+            </fieldset>
+
+            <fieldset>
+                <legend>Endereço</legend>
+
+                <label for="rua">Rua:</label>
+                <input type="text" id="rua" name="rua" required>
+
+                <label for="numero">Número:</label>
+                <input type="number" id="numero" name="numero" required>
+
+                <label for="cidade">Cidade:</label>
+                <input type="text" id="cidade" name="cidade" required>
+
+                <label for="cep">CEP:</label>
+                <input type="text" id="cep" name="cep" required>
+            </fieldset>
+
+            <button type="submit">Enviar</button>
+        </form>
+    </div>
+
+    <div class="formulario pesquisa">
+        <h2>Pesquisa</h2>
+        <form>
+            <label for="termoPesquisa">Digite o que você procura:</label>
+            <input 
+                type="text" 
+                id="termoPesquisa" 
+                name="termoPesquisa" 
+                placeholder="Digite aqui..." 
+                required
+            >
+            <button type="submit">Pesquisar</button>
+        </form>
+    </div>
+    <!-- professor pedi para IA colocar nas normas da W3C-->
+</body>
+</html>
