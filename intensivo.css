@@ -1,0 +1,342 @@
+.tabs-header {
+            display: flex;
+            gap: 10px;
+            border-bottom: 2px solid #e0e0e0;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #666666;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.ativo {
+            color: #0066cc;
+            border-bottom-color: #0066cc;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.ativo {
+            display: block;
+        }
+
+        :root {
+            --fundo: #f2f2f2;
+            --branco: #ffffff;
+            --texto: #333333;
+            --azul: #0066cc;
+            --azul-escuro: #004080;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--fundo);
+            color: var(--texto);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--branco);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            color: var(--azul);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--texto);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: var(--azul);
+        }
+
+        main {
+            width: 90%;
+            max-width: 1100px;
+            margin: 30px auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+
+        article,
+        aside {
+            background-color: var(--branco);
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        article > header {
+            padding: 0;
+            display: block;
+        }
+
+        article header h2 {
+            margin-bottom: 5px;
+        }
+
+        article header p {
+            color: #666666;
+            margin-bottom: 20px;
+        }
+
+        section {
+            margin-bottom: 20px;
+        }
+
+        section h3,
+        aside h2 {
+            color: var(--azul-escuro);
+            margin-bottom: 8px;
+        }
+
+        figure {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        figure img {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        figure img:hover {
+            opacity: 0.9;
+        }
+
+        figcaption {
+            color: #666666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        /* Modal de Visualização Ampliada */
+        .modal-imagem {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .modal-imagem img {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+            cursor: default;
+        }
+
+        .modal-imagem .fechar-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #ffffff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        footer {
+            background-color: var(--branco);
+            text-align: center;
+            padding: 20px;
+            color: #666666;
+        }
+
+        @media (max-width: 900px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            main {
+                width: 95%;
+                display: block;
+            }
+
+            article {
+                padding: 20px;
+            }
+
+            aside {
+                margin-top: 20px;
+            }
+
+            article header h2 {
+                font-size: 22px;
+            }
+        }
+
+        /* ==========================================================
+   NOVOS ESTILOS SOLICITADOS
+   ================================================---------- */
+
+/* 1. Efeito de Sombra para Profundidade nos Elementos */
+.card-com-sombra {
+    background-color: var(--branco);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08), 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-com-sombra:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12), 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+
+/* 2. Botão Animado com @keyframes */
+@keyframes pulso {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(0, 102, 204, 0.6);
+    }
+    70% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 10px rgba(0, 102, 204, 0);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(0, 102, 204, 0);
+    }
+}
+
+.btn-animado {
+    background-color: var(--azul);
+    color: var(--branco);
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    animation: pulso 2s infinite ease-in-out;
+    transition: background-color 0.3s ease;
+}
+
+.btn-animado:hover {
+    background-color: var(--azul-escuro);
+    animation: none; /* Para a animação ao passar o mouse para focar no hover */
+}
+
+
+/* 3. Botão com Formato Diferenciado usando clip-path */
+.btn-clip {
+    background-color: var(--azul-escuro);
+    color: var(--branco);
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    /* Cria um formato de "Seta / Bandeira" usando clip-path */
+    clip-path: polygon(0% 0%, 85% 0%, 100% 50%, 85% 100%, 0% 100%);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-clip:hover {
+    background-color: var(--azul);
+    transform: translateX(5px);
+}
+
+
+/* 4. Estilização de Formulário (Focus e Placeholder) */
+.form-contato {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.form-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-grupo label {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--texto);
+}
+
+.form-grupo input,
+.form-grupo textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 15px;
+    background-color: #fafafa;
+    color: var(--texto);
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+/* Customização do Placeholder */
+.form-grupo input::placeholder,
+.form-grupo textarea::placeholder {
+    color: #aaaaaa;
+    font-style: italic;
+}
+
+/* Estado de Focus Customizado */
+.form-grupo input:focus,
+.form-grupo textarea:focus {
+    border-color: var(--azul);
+    background-color: var(--branco);
+    box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.15);
+}
