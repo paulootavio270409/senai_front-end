@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Integrada com API</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        section {
+            background: #fff;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        input, button {
+            padding: 8px;
+            margin: 5px 0;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Dashboard de Exemplos com Fetch API</h1>
+
+    <section>
+        <h2>Usuários e Filtro de Busca</h2>
+        <input type="text" id="campoBusca" placeholder="Filtrar usuários por nome..." onkeyup="filtrarUsuarios()">
+        <ul id="listaUsuarios"></ul>
+    </section>
+
+    <section>
+        <h2>Login Fictício</h2>
+        <form id="formLogin" onsubmit="fazerLogin(event)">
+            <input type="text" id="usuario" placeholder="Usuário (admin)" required><br>
+            <input type="password" id="senha" placeholder="Senha" required><br>
+            <button type="submit">Entrar</button>
+        </form>
+        <p id="mensagemLogin"></p>
+    </section>
+
+    <section>
+        <h2>Previsão do Tempo Atual</h2>
+        <button onclick="obterClima()">Obter Clima da Minha Localização</button>
+        <p id="resultadoClima">Clique no botão para abrir o site do clima.</p>
+    </section>
+
+    <script>
+        let usuariosGlobais = [
+            { name: "Pablo" },
+            { name: "Paulo" },
+            { name: "Milleny" },
+            { name: "Pedro" },
+            { name: "João" },
+            { name: "Moisés" }
+        ];
+
+        function exibirUsuarios(usuarios) {
+            const lista = document.getElementById('listaUsuarios');
+
+            if (usuarios.length === 0) {
+                lista.innerHTML = '<li>Nenhum usuário encontrado.</li>';
+                return;
+            }
+
+            lista.innerHTML = usuarios.map(u => `<li>${u.name}</li>`).join('');
+        }
+
+        function filtrarUsuarios() {
+            const termo = document.getElementById('campoBusca').value.toLowerCase();
+            const filtrados = usuariosGlobais.filter(u => u.name.toLowerCase().includes(termo));
+            exibirUsuarios(filtrados);
+        }
+
+        function fazerLogin(event) {
+            event.preventDefault();
+
+            const user = document.getElementById('usuario').value;
+            const pass = document.getElementById('senha').value;
+            const msg = document.getElementById('mensagemLogin');
+
+            if (user === 'admin' && pass === '123') {
+                msg.style.color = 'green';
+                msg.textContent = 'Login realizado com sucesso! Bem-vindo.';
+            } else {
+                msg.style.color = 'red';
+                msg.textContent = 'Usuário ou senha incorretos.';
+            }
+        }
+
+        function obterClima() {
+            const resultado = document.getElementById('resultadoClima');
+
+            window.open('https://www.accuweather.com/pt/br/barretos/36346/weather-radar/36346', '_blank');
+
+            resultado.textContent = 'Site do clima aberto com sucesso!';
+        }
+
+        exibirUsuarios(usuariosGlobais);
+    </script>
+</body>
+</html>
